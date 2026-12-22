@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*
+!.env.example
+data
+uploads
+test-results
+playwright-report
+*.tsbuildinfo
+.e2e-data
+.e2e-uploads
