@@ -1,14 +1,15 @@
 # Deployment
 
-JSON files need a **persistent disk** and a **single running instance** (file locks are per-host). Use a VPS, Fly.io/Render with a volume, or Docker on any server. Serverless hosts (Vercel etc.) will lose data.
+JSON files need a **persistent disk** and a **single running instance** (file locks are per-host). Use a VPS or a host with a persistent volume (e.g. Fly.io/Render). Serverless hosts (Vercel etc.) will lose data.
 
-## Docker
+## Node.js (VPS / Server)
 ```bash
-docker build --build-arg NEXT_PUBLIC_SITE_URL=https://www.yourdomain.com -t rk-arvin .
-docker run -d --name rk-arvin -p 3000:3000 -v rk_data:/data --env-file .env.production rk-arvin
-docker exec rk-arvin npm run seed      # first admin (set ADMIN_EMAIL / ADMIN_PASSWORD in the env file)
+npm ci
+NEXT_PUBLIC_SITE_URL=https://www.yourdomain.com npm run build
+npm run seed      # first admin (set ADMIN_EMAIL / ADMIN_PASSWORD in env)
+npm start
 ```
-The container stores everything under the `/data` volume (`DATA_DIR=/data/data`, `UPLOAD_DIR=/data/uploads`).
+Data and uploads are stored in `DATA_DIR` (default `./data`) and `UPLOAD_DIR` (default `./uploads`).
 
 ## Checklist
 1. Put it behind HTTPS (Caddy/Nginx/Cloudflare). Cookies are `Secure` when `NEXT_PUBLIC_SITE_URL` starts with `https`.

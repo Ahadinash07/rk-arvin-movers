@@ -10,7 +10,7 @@ cp .env.example .env.local        # set NEXT_PUBLIC_SITE_URL, ADMIN_EMAIL, ADMIN
 npm run seed                      # creates the first admin (prints a generated password if ADMIN_PASSWORD is empty)
 npm run dev                       # http://localhost:3000   admin: /admin
 ```
-Production: `npm run build && npm start` (or Docker, see `docs/DEPLOY.md`).
+Production: `npm run build && npm start` (see `docs/DEPLOY.md`).
 
 ## Structure
 ```
