@@ -35,20 +35,33 @@ export default function Landing({ lang, doc, media, headline }: { lang: Lang; do
   const heroPic = hd && hm ? (() => {
     const d = getImageProps({ alt: hd.alt[lang], unoptimized: true, priority: true, src: `/media/${hd.file}`, width: hd.width, height: hd.height, sizes: "100vw" });
     const m = getImageProps({ alt: hm.alt[lang], unoptimized: true, priority: true, src: `/media/${hm.file}`, width: hm.width, height: hm.height, sizes: "100vw" });
-    return (<picture><source media="(min-width: 1024px)" srcSet={d.props.srcSet ?? d.props.src} width={hd.width} height={hd.height} /><img {...m.props} alt={hm.alt[lang]} className="h-auto w-full lg:h-full lg:object-cover lg:object-[75%_bottom]" /></picture>);
+    return (<picture className="block h-full w-full"><source media="(min-width: 1024px)" srcSet={d.props.srcSet ?? d.props.src} width={hd.width} height={hd.height} /><img {...m.props} alt={hm.alt[lang]} className="h-full w-full object-cover object-[center_72%] lg:object-[75%_bottom]" /></picture>);
   })() : null;
   const bg = (id?: string, cls = "opacity-50") => { const m = byId(id); return m ? <Image src={`/media/${m.file}`} alt="" width={m.width} height={m.height} sizes="100vw" unoptimized className={`absolute inset-0 h-full w-full object-cover ${cls}`} /> : null; };
 
   const blocks: Record<string, React.ReactNode> = {
     hero: (<>
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-navy to-navy-dark text-white">
-        {heroPic && <div className="absolute inset-0 z-0 hidden lg:block">{heroPic}<div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-dark via-navy-dark/80 to-navy-dark/20" /><div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-navy-dark/70 to-transparent" /></div>}
-        <div className="container-x relative z-10 grid items-start gap-6 pb-8 pt-6 sm:pt-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-8 lg:pb-12 lg:pt-10">
+      <section className="relative isolate overflow-hidden bg-navy-dark text-white">
+        {heroPic && (
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[520px] sm:h-[560px] lg:inset-0 lg:h-auto">
+            {heroPic}
+            <div className="absolute inset-0 bg-gradient-to-b from-navy-dark/70 via-navy-dark/65 to-navy-dark lg:bg-gradient-to-r lg:from-navy-dark lg:via-navy-dark/80 lg:to-navy-dark/20" />
+            <div className="hidden lg:block absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-navy-dark/70 to-transparent" />
+          </div>
+        )}
+        <div className="container-x relative z-10 grid items-start gap-5 pb-8 pt-6 sm:pt-8 lg:grid-cols-[1.15fr_.85fr] lg:gap-8 lg:pb-12 lg:pt-10">
           <div className="lg:pt-2">
-            <p className="fade-up inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[.14em] text-[#ffd2b0] ring-1 ring-white/20 backdrop-blur"><span className="h-2 w-2 rounded-full bg-[#4ade80]" />{c.tagline}</p>
-            <h1 className="fade-up d1 mt-3.5 text-[2rem] font-black leading-[1.06] tracking-tight sm:text-5xl lg:text-[3.3rem]">{h1}</h1>
-            <p className="fade-up d2 mt-3.5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">{c.hero.p1}</p>
-            <ul className="fade-up d2 mt-4 grid max-w-xl gap-2 sm:grid-cols-2">{(c.hero.chips ?? []).map((t, i) => <li key={t} className="flex items-center gap-2.5 rounded-xl bg-white/10 p-2.5 ring-1 ring-white/15 backdrop-blur"><span className="icon-badge !h-9 !w-9 shrink-0 !rounded-lg"><Icon name={chipIcons[i % 4]} size={18} /></span><span className="text-sm font-bold leading-snug">{t}</span></li>)}</ul>
+            <p className="fade-up inline-flex items-center gap-2 rounded-full bg-navy-dark/45 px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[.14em] text-[#ffd2b0] ring-1 ring-white/25 backdrop-blur-sm"><span className="h-2 w-2 rounded-full bg-[#4ade80]" />{c.tagline}</p>
+            <h1 className="fade-up d1 mt-3.5 text-[1.9rem] font-black leading-[1.08] tracking-tight drop-shadow-sm sm:text-5xl lg:text-[3.3rem]">{h1}</h1>
+            <p className="fade-up d2 mt-3 max-w-xl text-sm leading-relaxed text-white/95 sm:text-lg">{c.hero.p1}</p>
+            <ul className="fade-up d2 mt-4 grid max-w-xl grid-cols-2 gap-2">
+              {(c.hero.chips ?? []).map((t, i) => (
+                <li key={t} className="flex items-center gap-2 rounded-xl bg-navy-dark/60 p-2 ring-1 ring-white/20 backdrop-blur-sm sm:gap-2.5 sm:p-2.5">
+                  <span className="icon-badge !h-8 !w-8 shrink-0 !rounded-lg sm:!h-9 sm:!w-9"><Icon name={chipIcons[i % 4]} size={16} /></span>
+                  <span className="text-xs font-bold leading-snug sm:text-sm">{t}</span>
+                </li>
+              ))}
+            </ul>
             <div className="fade-up d3 mt-5 hidden flex-wrap items-center gap-3 sm:flex"><WaBtn loc="hero" /><a href={L.tel} data-track="hero-number" className="inline-flex min-h-11 items-center gap-2 text-lg font-extrabold"><span className="pulse inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#b84a07]"><Icon name="phone" size={18} /></span>{s.phone.replace(/^\+60(\d{2})(\d{3})(\d{4})$/, "+60 $1-$2 $3")}</a></div>
           </div>
           <div id="contact" className="scroll-mt-24 rounded-2xl bg-white p-4 text-navy shadow-2xl shadow-black/40 ring-1 ring-white/20 sm:p-5">
@@ -57,7 +70,6 @@ export default function Landing({ lang, doc, media, headline }: { lang: Lang; do
             <QuoteForm headline={approved?.key} compact />
           </div>
         </div>
-        {heroPic && <div className="relative z-0 lg:hidden"><div className="mx-4 mb-5 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-white/10">{heroPic}</div></div>}
       </section></>),
     about: (
       <section id="about" className="container-x py-10 sm:py-14">

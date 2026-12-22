@@ -38,7 +38,7 @@ gtag('consent','default',{ad_storage:c,analytics_storage:c,ad_user_data:c,ad_per
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <a href={L.wa()} data-track="floating" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#127a37] text-white shadow-xl transition-all duration-250 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:scale-105 hover:bg-[#0e602b] hover:shadow-2xl active:scale-95 md:bottom-6">
+          <a href={L.wa()} data-track="floating" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="fixed bottom-6 right-4 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#127a37] text-white shadow-xl transition-all duration-250 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-1 hover:scale-105 hover:bg-[#0e602b] hover:shadow-2xl active:scale-95 md:flex">
             <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.700-1.100-4.400-3.800-4.500-4-.1-.2-1.100-1.400-1.100-2.700 0-1.300.7-1.900.9-2.200.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.900.9c.3.1.5.2.5.3.1.2.1.8-.1 1.300Z" /></svg>
           </a>
           <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 gap-2 bg-white p-2 shadow-[0_-4px_12px_rgba(0,0,0,.15)] md:hidden">
