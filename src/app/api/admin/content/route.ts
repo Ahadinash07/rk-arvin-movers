@@ -17,9 +17,21 @@ export const PUT = route(CMS, async ({ user }, req) => {
   if (user.role !== "admin" && JSON.stringify({ ...cur.settings, images: 0 }) !== JSON.stringify({ ...doc.settings, images: 0 })) return Response.json({ error: "forbidden: settings are admin-only" }, { status: 403 });
   if (doc.settings.webhookUrl) { try { await assertSafeWebhook(doc.settings.webhookUrl); } catch (e) { return Response.json({ error: `webhook: ${(e as Error).message}` }, { status: 400 }); } }
   const ids = new Set((await media.list()).map((m) => m.id));
-  const used = [doc.settings.images.heroDesktop, doc.settings.images.heroMobile, ...doc.settings.images.vehicles].filter(Boolean);
+  const used = [
+    doc.settings.images.heroDesktop,
+    doc.settings.images.heroMobile,
+    doc.settings.images.about,
+    doc.settings.images.areas,
+    doc.settings.images.cta,
+    ...doc.settings.images.vehicles,
+    ...(doc.gallery || []).map((g) => g.mediaId),
+  ].filter((x): x is string => !!x);
   if (used.some((i) => !ids.has(i))) return Response.json({ error: "unknown media id" }, { status: 400 });
-  if (new Set(doc.testimonials.map((t) => t.id)).size !== doc.testimonials.length || new Set(doc.headlines.map((h) => h.key)).size !== doc.headlines.length) return Response.json({ error: "duplicate ids" }, { status: 400 });
+  if (
+    new Set(doc.testimonials.map((t) => t.id)).size !== doc.testimonials.length ||
+    new Set((doc.gallery || []).map((g) => g.id)).size !== (doc.gallery || []).length ||
+    new Set(doc.headlines.map((h) => h.key)).size !== doc.headlines.length
+  ) return Response.json({ error: "duplicate ids" }, { status: 400 });
   await saveDraft(doc); await logAudit(user.email, "content.save");
   return Response.json({ ok: true });
 });

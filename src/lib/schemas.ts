@@ -33,15 +33,26 @@ export const settingsSchema = z.object({
   webhookUrl: str(500).default(""), alertEmail: str(200).default(""),
   tracking: z.object({ gtm: z.string().regex(/^(GTM-[A-Z0-9]+)?$/), ga4: z.string().regex(/^(G-[A-Z0-9]+)?$/), adsId: z.string().regex(/^(AW-[0-9]+)?$/), adsLabel: z.string().regex(/^[\w-]{0,40}$/), metaPixel: z.string().regex(/^[0-9]{0,20}$/), gsc: z.string().regex(/^[\w-]{0,100}$/), turnstileSiteKey: z.string().regex(/^[\w-]{0,60}$/) }),
   formFields: z.object(Object.fromEntries(FIELD_KEYS.map((k) => [k, z.object({ enabled: z.boolean(), required: z.boolean() })])) as Record<(typeof FIELD_KEYS)[number], z.ZodObject<{ enabled: z.ZodBoolean; required: z.ZodBoolean }>>).optional(),
-  images: z.object({ heroDesktop: str(60), heroMobile: str(60), vehicles: z.array(str(60)).length(4), areas: str(60).optional(), cta: str(60).optional() }),
+  images: z.object({ heroDesktop: str(60), heroMobile: str(60), vehicles: z.array(str(60)).length(4), about: str(60).optional(), areas: str(60).optional(), cta: str(60).optional() }),
 });
 export type Settings = z.infer<typeof settingsSchema>;
-export const SECTION_IDS = ["hero", "about", "services", "vehicles", "areas", "steps", "testimonials", "contact", "faq", "final"] as const;
+export const GALLERY_CATS = ["moving", "packing", "vehicles", "office"] as const;
+export type GalleryCat = (typeof GALLERY_CATS)[number];
+export const galleryItemSchema = z.object({
+  id: str(60),
+  mediaId: str(60),
+  category: z.enum(GALLERY_CATS).default("moving"),
+  title: z.object({ en: str(120), ms: str(120) }),
+  caption: z.object({ en: str(300), ms: str(300) }).optional(),
+});
+export type GalleryItem = z.infer<typeof galleryItemSchema>;
+export const SECTION_IDS = ["hero", "about", "services", "vehicles", "gallery", "areas", "steps", "testimonials", "contact", "faq", "final"] as const;
 export const siteDocSchema = z.object({
   settings: settingsSchema,
   sections: z.array(z.object({ id: z.enum(SECTION_IDS), visible: z.boolean() })).length(SECTION_IDS.length),
   texts: z.object({ en: z.any(), ms: z.any() }),
   testimonials: z.array(z.object({ id: str(60), name: str(100), location: str(100), en: str(600), ms: str(600) })).max(50),
+  gallery: z.array(galleryItemSchema).max(30).default([]),
   headlines: z.array(z.object({ key: z.string().regex(/^[a-z0-9-]{1,40}$/), en: str(200), ms: str(200) })).max(30),
 });
 export type SiteDoc = z.infer<typeof siteDocSchema>;

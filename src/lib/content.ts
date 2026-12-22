@@ -7,8 +7,8 @@ export const VEHICLE_KEYS = ["1 Ton","3 Ton","5 Ton","Box Truck"] as const;
 const en = {
   htmlLang: "en", title: "House Movers Malaysia | Lorry, Driver & Helpers | RK ARVIN MOVERS",
   desc: "Reliable house moving in Selangor and Kuala Lumpur with 1-ton, 3-ton and 5-ton lorries, box truck, drivers and helpers. Call or WhatsApp for a free instant quote.",
-  nav: { home: "Home", about: "About Us", services: "Our Services", vehicles: "Our Vehicles", areas: "Areas We Serve", contact: "Contact Us", call: "Call Now" },
-  cta: { call: "CALL US FOR FREE INSTANT QUOTE", wa: "WHATSAPP US NOW", quote: "GET A FREE QUOTE", enquire: "WhatsApp Enquiry", avail: "CHECK MOVING AVAILABILITY", sticky: "CALL", stickyWa: "WHATSAPP" },
+  nav: { home: "Home", about: "About Us", services: "Our Services", vehicles: "Our Vehicles", gallery: "Gallery", areas: "Areas We Serve", contact: "Contact Us", call: "Call Us" },
+  cta: { call: "Call Us", wa: "WhatsApp Us", quote: "WhatsApp Us", enquire: "WhatsApp Us", avail: "WhatsApp Us", sticky: "Call Us", stickyWa: "WhatsApp Us" },
   tagline: "MOVING HOMES. MOVING LIVES.",
   hero: { chips: ["1-ton, 3-ton & 5-ton lorries", "Box truck available", "Drivers & helpers available", "Free instant quote"], cardTitle: "Get your free instant quote", cardNote: "Call or WhatsApp us with your moving details.", h1: "Professional House Movers in Malaysia – Reliable Moving Services, Lorries & Helpers.", p1: "Planning to move your home or office? RK ARVIN MOVERS provides reliable house moving and transportation services with 1-ton, 3-ton and 5-ton lorries, box truck transportation, experienced drivers and moving helpers.", p2: "From small apartment moves to larger household relocations, we help make your move easier with suitable transportation and manpower." },
   about: { h2: "Your Reliable Partner for House Moving in Malaysia.", p1: "Moving to a new home or office should be a smooth experience. At RK ARVIN MOVERS, we provide moving transportation and manpower assistance to help customers relocate their belongings conveniently.", p2: "Whether you need a smaller lorry or a larger vehicle for your household move, we have different vehicle capacities to suit your requirements.", why: "Why choose us?", list: ["Multiple lorry capacities available.","1-ton, 3-ton and 5-ton lorries.","Box truck transportation.","Drivers and moving helpers.","Residential and commercial moving assistance.","Loading and unloading assistance.","Easy booking through phone or WhatsApp.","Free instant quotation enquiries."] },
@@ -24,7 +24,7 @@ const en = {
     ["3-Ton Lorry","Suitable for medium-sized household moving requirements, furniture transportation and larger deliveries."],
     ["5-Ton Lorry","Suitable for larger household relocation requirements and transporting multiple furniture items."],
     ["Box Truck","An enclosed transportation option for household belongings, furniture and suitable commercial transportation requirements."]],
-    note: "Illustration only. Actual vehicle photos coming soon." },
+    note: "Illustrative images only. Actual vehicle appearance may vary." },
   areas: { h2: "House Moving Services in Selangor and Kuala Lumpur.", p: "RK ARVIN MOVERS provides moving and transportation assistance in Bandar Putra Permai, Seri Kembangan and surrounding areas." },
   steps: { h2: "Moving Made Simple in 5 Easy Steps.", items: [
     ["Contact Us","Call or WhatsApp us to discuss your moving requirements."],
@@ -66,8 +66,8 @@ type D0 = typeof en;
 const ms0: D0 = {
   htmlLang: "ms", title: "Pindah Rumah Malaysia | Lori, Pemandu & Pembantu | RK ARVIN MOVERS",
   desc: "Perkhidmatan pindah rumah di Selangor dan Kuala Lumpur dengan lori 1 tan, 3 tan, 5 tan dan lori kotak, lengkap dengan pemandu dan pembantu. Hubungi untuk sebut harga percuma.",
-  nav: { home: "Utama", about: "Tentang Kami", services: "Perkhidmatan Kami", vehicles: "Lori Kami", areas: "Kawasan Perkhidmatan", contact: "Hubungi Kami", call: "Hubungi" },
-  cta: { call: "HUBUNGI KAMI UNTUK SEBUT HARGA PERCUMA SEGERA", wa: "WHATSAPP KAMI SEKARANG", quote: "DAPATKAN SEBUT HARGA", enquire: "Pertanyaan WhatsApp", avail: "SEMAK KEKOSONGAN PEMINDAHAN", sticky: "HUBUNGI", stickyWa: "WHATSAPP" },
+  nav: { home: "Utama", about: "Tentang Kami", services: "Perkhidmatan Kami", vehicles: "Lori Kami", gallery: "Galeri", areas: "Kawasan Perkhidmatan", contact: "Hubungi Kami", call: "Hubungi Kami" },
+  cta: { call: "Hubungi Kami", wa: "WhatsApp Kami", quote: "WhatsApp Kami", enquire: "WhatsApp Kami", avail: "WhatsApp Kami", sticky: "Hubungi Kami", stickyWa: "WhatsApp Kami" },
   tagline: "MEMINDAHKAN RUMAH. MEMINDAHKAN KEHIDUPAN.",
   hero: { chips: ["Lori 1 tan, 3 tan & 5 tan", "Lori kotak tersedia", "Pemandu & pembantu tersedia", "Sebut harga percuma"], cardTitle: "Dapatkan sebut harga percuma segera", cardNote: "Hubungi atau WhatsApp kami dengan butiran pemindahan anda.", h1: "Perkhidmatan Pindah Rumah Profesional di Malaysia – Lori, Pemandu dan Pembantu Pindah Rumah.", p1: "Merancang untuk berpindah rumah atau pejabat? RK ARVIN MOVERS menyediakan perkhidmatan pindah rumah dan pengangkutan yang boleh dipercayai dengan lori 1 tan, 3 tan dan 5 tan serta lori kotak (box truck).", p2: "Kami menyediakan pemandu dan pembantu untuk membantu urusan pemindahan perabot, barangan elektrik dan barangan rumah anda." },
   about: { h2: "Rakan Pilihan Anda untuk Perkhidmatan Pindah Rumah di Malaysia.", p1: "Berpindah ke rumah atau pejabat baharu memerlukan perancangan dan pengangkutan yang sesuai. RK ARVIN MOVERS menyediakan perkhidmatan pengangkutan serta bantuan tenaga kerja untuk memudahkan proses pemindahan anda.", p2: "Kami menawarkan pelbagai pilihan lori mengikut keperluan pemindahan anda.", why: "Kelebihan kami:", list: ["Pilihan pelbagai kapasiti lori.","Lori 1 tan, 3 tan dan 5 tan.","Perkhidmatan lori kotak (box truck).","Pemandu dan pembantu pindah rumah.","Bantuan pemindahan rumah dan pejabat.","Bantuan memuatkan dan menurunkan barang.","Pertanyaan mudah melalui telefon atau WhatsApp.","Sebut harga percuma."] },
@@ -83,7 +83,7 @@ const ms0: D0 = {
     ["Lori 3 Tan","Sesuai untuk pemindahan rumah bersaiz sederhana, pengangkutan perabot dan penghantaran barangan yang lebih besar."],
     ["Lori 5 Tan","Sesuai untuk pemindahan rumah berskala besar dan pengangkutan pelbagai barangan perabot."],
     ["Lori Kotak (Box Truck)","Pilihan pengangkutan tertutup untuk barangan rumah, perabot dan keperluan pengangkutan komersial yang bersesuaian."]],
-    note: "Ilustrasi sahaja. Gambar lori sebenar akan disediakan." },
+    note: "Gambar ilustrasi sahaja. Rupa kenderaan sebenar mungkin berbeza." },
   areas: { h2: "Perkhidmatan Pindah Rumah di Selangor dan Kuala Lumpur.", p: "Kami menyediakan perkhidmatan pindah rumah dan pengangkutan di Bandar Putra Permai, Seri Kembangan dan kawasan sekitarnya." },
   steps: { h2: "Bagaimana Perkhidmatan Kami Berfungsi?", items: [
     ["Hubungi Kami","Hubungi kami melalui telefon atau WhatsApp untuk berkongsi keperluan pemindahan anda."],
@@ -121,7 +121,31 @@ const ms0: D0 = {
       ["Hak anda","Di bawah Akta Perlindungan Data Peribadi 2010, anda boleh meminta akses, pembetulan atau pemadaman data peribadi anda. Hubungi kami di +60122633148 atau melalui WhatsApp."],
       ["Perubahan","Kami mungkin mengemas kini dasar ini dan akan menukar tarikh di atas apabila berbuat demikian."]] },
 };
-const enF = { ...en, areas: { ...en.areas, list: AREAS.en }, testimonials: { h2: "What Our Customers Say" } };
-const msF = { ...ms0, areas: { ...ms0.areas, list: AREAS.ms }, testimonials: { h2: "Apa Kata Pelanggan Kami" } };
+const enF = {
+  ...en,
+  areas: { ...en.areas, list: AREAS.en },
+  testimonials: { h2: "What Our Customers Say" },
+  gallery: {
+    eyebrow: "Gallery",
+    h2: "See Our Moving Work in Action.",
+    p: "Explore scenes from house moves, careful packing, office relocations and our moving fleet across Selangor and Kuala Lumpur.",
+    all: "All",
+    cats: { moving: "House Moving", packing: "Packing", vehicles: "Our Fleet", office: "Office Moving" },
+    note: "Illustrative photos only. Actual moving scenes may vary.",
+  },
+};
+const msF = {
+  ...ms0,
+  areas: { ...ms0.areas, list: AREAS.ms },
+  testimonials: { h2: "Apa Kata Pelanggan Kami" },
+  gallery: {
+    eyebrow: "Galeri",
+    h2: "Lihat Hasil Kerja Pindah Kami.",
+    p: "Terokai suasana pemindahan rumah, pembungkusan rapi, pindah pejabat dan lori kami di sekitar Selangor dan Kuala Lumpur.",
+    all: "Semua",
+    cats: { moving: "Pindah Rumah", packing: "Pembungkusan", vehicles: "Lori Kami", office: "Pindah Pejabat" },
+    note: "Gambar ilustrasi sahaja. Suasana pemindahan sebenar mungkin berbeza.",
+  },
+};
 export type Dict = typeof enF;
 export const DEFAULT_TEXTS: Record<Lang, Dict> = { en: enF, ms: msF };

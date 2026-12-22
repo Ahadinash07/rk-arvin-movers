@@ -60,7 +60,7 @@ export default function QuoteForm({ defaultLorry = "", headline = "", compact = 
     } catch { setStatus("error"); lock.current = false; (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset(); }
   }
 
-  const inp = (n: string) => `mt-1 w-full min-h-12 rounded-lg border px-3 py-2 text-base ${errors[n] ? "border-red-600 bg-red-50" : "border-gray-300"}`;
+  const inp = (n: string) => `mt-1 w-full min-h-12 rounded-lg border px-3 py-2 text-base transition-all duration-200 focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/25 ${errors[n] ? "border-red-600 bg-red-50" : "border-gray-300 hover:border-gray-400"}`;
   const span = compact ? "col-span-2" : "sm:col-span-2";
   const wide = compact ? "col-span-2" : "";
   const lab = "block text-sm font-semibold text-navy";
@@ -68,7 +68,7 @@ export default function QuoteForm({ defaultLorry = "", headline = "", compact = 
   return (
     <form onSubmit={onSubmit} noValidate
       onFocus={() => { if (!started.current) { started.current = true; pushEvent("form_start", { lang }); } }}
-      className={`grid gap-3.5 ${compact ? "grid-cols-2" : "sm:grid-cols-2"}`} aria-describedby="form-status">
+      className={`grid gap-2.5 ${compact ? "grid-cols-2" : "sm:grid-cols-2"}`} aria-describedby="form-status">
       <div className="hidden" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {cfg.name.enabled && <label className={lab}>{c.name} *<input name="name" autoComplete="name" aria-required="true" className={inp("name")} aria-invalid={!!errors.name} /><Err n="name" /></label>}
       {cfg.phone.enabled && <label className={lab}>{c.phone} *<input name="phone" type="tel" inputMode="tel" autoComplete="tel" aria-required="true" className={inp("phone")} aria-invalid={!!errors.phone} /><Err n="phone" /></label>}

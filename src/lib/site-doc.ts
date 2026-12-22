@@ -18,12 +18,27 @@ export function defaultDoc(): SiteDoc {
     },
     sections: SECTION_IDS.map((id) => ({ id, visible: true })), // with no reviews yet the section shows a "share your experience" card, never invented reviews
     texts: structuredClone(DEFAULT_TEXTS),
-    testimonials: [], headlines: [],
+    testimonials: [], gallery: [], headlines: [],
   };
 }
 type Store = { draft: SiteDoc; published: SiteDoc; publishedAt: string; draftAt: string };
 const store = new JsonFile<Store>("site", () => { const d = defaultDoc(); const n = new Date().toISOString(); return { draft: d, published: d, publishedAt: n, draftAt: n }; });
-const migrate = (d: SiteDoc): SiteDoc => ({ ...d, texts: { en: fillMissing(DEFAULT_TEXTS.en, d.texts.en), ms: fillMissing(DEFAULT_TEXTS.ms, d.texts.ms) } });
+const migrate = (d: SiteDoc): SiteDoc => {
+  const sections = [...(d.sections || [])];
+  for (const id of SECTION_IDS) {
+    if (!sections.some((s) => s.id === id)) {
+      const vi = sections.findIndex((s) => s.id === "vehicles");
+      if (id === "gallery" && vi >= 0) sections.splice(vi + 1, 0, { id, visible: true });
+      else sections.push({ id, visible: true });
+    }
+  }
+  return {
+    ...d,
+    sections,
+    gallery: Array.isArray(d.gallery) ? d.gallery : [],
+    texts: { en: fillMissing(DEFAULT_TEXTS.en, d.texts.en), ms: fillMissing(DEFAULT_TEXTS.ms, d.texts.ms) },
+  };
+};
 export const getStore = async () => { const s = await store.read(); return { ...s, draft: migrate(s.draft), published: migrate(s.published) }; };
 export const getPublished = cache(async () => (await getStore()).published);
 export async function saveDraft(doc: SiteDoc) { const v = siteDocSchema.parse(doc); await store.mutate((s) => { s.draft = v; s.draftAt = new Date().toISOString(); }); }
@@ -41,3 +56,12 @@ export async function restore(id: string) {
 }
 /** Used by the seed script: sets the default image slots on both draft and published documents. */
 export async function setImages(images: SiteDoc["settings"]["images"]) { await store.mutate((s) => { s.draft.settings.images = images; s.published.settings.images = images; }); }
+/** Used by the seed script: sets gallery items on both draft and published documents if empty. */
+export async function setGallery(items: SiteDoc["gallery"]) {
+  await store.mutate((s) => {
+    s.draft = migrate(s.draft);
+    s.published = migrate(s.published);
+    if (!s.draft.gallery.length) s.draft.gallery = items;
+    if (!s.published.gallery.length) s.published.gallery = items;
+  });
+}

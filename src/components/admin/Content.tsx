@@ -6,7 +6,7 @@ import { Card, danger, ghost, inp, primary, useAdmin } from "./ui";
 type Doc = any;
 const GROUPS: { id: string; label: string; keys: string[] }[] = [
   { id: "hero", label: "Hero", keys: ["tagline", "hero"] }, { id: "about", label: "Why choose us", keys: ["about"] }, { id: "services", label: "Services", keys: ["services"] },
-  { id: "vehicles", label: "Vehicles", keys: ["vehicles"] }, { id: "areas", label: "Areas we serve", keys: ["areas"] }, { id: "steps", label: "How it works", keys: ["steps"] },
+  { id: "vehicles", label: "Vehicles", keys: ["vehicles"] }, { id: "gallery", label: "Gallery", keys: ["gallery"] }, { id: "areas", label: "Areas we serve", keys: ["areas"] }, { id: "steps", label: "How it works", keys: ["steps"] },
   { id: "testimonials", label: "Testimonials", keys: ["testimonials"] }, { id: "contact", label: "Quote form", keys: ["form"] }, { id: "faq", label: "FAQ", keys: ["faqH", "faq"] }, { id: "final", label: "Final CTA", keys: ["final"] },
 ];
 const EXTRA = [{ id: "_seo", label: "SEO & metadata", keys: ["title", "desc"] }, { id: "_global", label: "Buttons, nav & footer", keys: ["nav", "cta", "footer", "consent", "thanks"] }, { id: "_privacy", label: "Privacy policy", keys: ["privacy"] }, { id: "_headlines", label: "Approved headlines", keys: [] }, { id: "_images", label: "Images", keys: [] }, { id: "_settings", label: "Settings & tracking", keys: [] }, { id: "_form", label: "Quote form fields", keys: [] }];
@@ -81,7 +81,8 @@ export default function Content() {
               {group.keys.length > 0 && <div className="flex gap-1" role="tablist">{(["en", "ms"] as const).map((l) => <button key={l} role="tab" aria-selected={lang === l} className={`min-h-11 rounded-lg px-4 text-sm font-bold ${lang === l ? "bg-[#0b2545] text-white" : "bg-gray-100"}`} onClick={() => setLang(l)}>{l === "en" ? "English" : "Bahasa Malaysia"}</button>)}</div>}
               {group.keys.map((k) => <Node key={k + lang} path={[k]} label={k} />)}
               {sel === "vehicles" && <div className="grid gap-2 rounded-lg border p-3"><b className="text-sm">Vehicle photos (1T, 3T, 5T, Box truck)</b>{[0, 1, 2, 3].map((i) => <ImgSel key={i} label={["1-ton", "3-ton", "5-ton", "Box truck"][i]} path={["settings", "images", "vehicles", i]} />)}</div>}
-              {sel === "_images" && <div className="grid gap-2"><ImgSel label="Hero image – desktop (wide crop)" path={["settings", "images", "heroDesktop"]} /><ImgSel label="Hero image – mobile (portrait/square crop)" path={["settings", "images", "heroMobile"]} /><ImgSel label="Areas section background" path={["settings", "images", "areas"]} /><ImgSel label="Final call-to-action background" path={["settings", "images", "cta"]} /><p className="text-xs text-gray-500">Set both hero images to replace the illustrations. Upload images in the Media tab first.</p></div>}
+              {sel === "_images" && <div className="grid gap-2"><ImgSel label="Hero image – desktop (wide crop)" path={["settings", "images", "heroDesktop"]} /><ImgSel label="Hero image – mobile (portrait/square crop)" path={["settings", "images", "heroMobile"]} /><ImgSel label="About section photo" path={["settings", "images", "about"]} /><ImgSel label="Areas section background" path={["settings", "images", "areas"]} /><ImgSel label="Final call-to-action background" path={["settings", "images", "cta"]} /><p className="text-xs text-gray-500">Set both hero images to replace the illustrations. Upload images in the Media tab first.</p></div>}
+              {sel === "gallery" && <GalleryEditor doc={doc} change={change} mediaList={mediaList} lang={lang} />}
               {sel === "testimonials" && <Testimonials doc={doc} change={change} lang={lang} />}
               {sel === "_headlines" && <Headlines doc={doc} change={change} />}
               {sel === "_form" && isAdmin && (() => { const cfg = mergeCfg(S.formFields); const names: Record<string, string> = { name: "Full name", phone: "Phone number", pickup: "Pickup location", destination: "Destination", date: "Moving date", property: "Property type", lorry: "Preferred lorry", helpers: "Number of helpers", notes: "Additional requirements" };
@@ -108,6 +109,85 @@ export default function Content() {
         <p className="mb-2 text-xs text-gray-500">Shows the saved draft. Click “Save draft” to refresh.</p>
         <iframe key={`${tick}${lang}`} title="Preview" src={`/admin/preview?lang=${lang}`} className={`mx-auto h-[70vh] w-full rounded-lg border ${mobile ? "max-w-[375px]" : ""}`} />
       </Card>
+    </div>
+  );
+}
+function GalleryEditor({ doc, change, mediaList, lang }: { doc: Doc; change: (d: Doc) => void; mediaList: any[]; lang: "en" | "ms" }) {
+  const list: any[] = doc.gallery || [];
+  const cats: [string, string][] = [["moving", "House Moving"], ["packing", "Packing"], ["vehicles", "Our Fleet"], ["office", "Office Moving"]];
+  const upd = (i: number, patch: object) => change({ ...doc, gallery: list.map((g, j) => (j === i ? { ...g, ...patch } : g)) });
+  const swap = (from: number, to: number) => {
+    if (to < 0 || to >= list.length) return;
+    const next = [...list];
+    const [x] = next.splice(from, 1);
+    next.splice(to, 0, x);
+    change({ ...doc, gallery: next });
+  };
+  return (
+    <div className="grid gap-3">
+      <p className="text-sm text-gray-600">
+        Manage photos shown in the Gallery section. Upload new photos in the <b>Media</b> tab first, then select them below.
+      </p>
+      {list.map((g, i) => {
+        const m = mediaList.find((x) => x.id === g.mediaId);
+        return (
+          <div key={g.id} className="grid gap-2.5 rounded-xl border border-gray-200 bg-gray-50/70 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase text-gray-500">Photo #{i + 1}</span>
+              <div className="flex items-center gap-1">
+                <button type="button" className={ghost} disabled={i === 0} onClick={() => swap(i, i - 1)} aria-label="Move photo up">↑</button>
+                <button type="button" className={ghost} disabled={i === list.length - 1} onClick={() => swap(i, i + 1)} aria-label="Move photo down">↓</button>
+                <button type="button" className={danger} onClick={() => change({ ...doc, gallery: list.filter((_, j) => j !== i) })}>Delete</button>
+              </div>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-[120px_1fr]">
+              <div className="aspect-[4/3] overflow-hidden rounded-lg border bg-white">
+                {m ? <img src={`/media/${m.file}`} alt={m.alt?.en || ""} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-xs text-gray-400">No image</div>}
+              </div>
+              <div className="grid gap-2">
+                <label className="block text-xs font-semibold">Image
+                  <select className={inp} value={g.mediaId} onChange={(e) => upd(i, { mediaId: e.target.value })}>
+                    <option value="">Select image…</option>
+                    {mediaList.map((im) => <option key={im.id} value={im.id}>{im.file.slice(0, 8)}… {im.alt?.en || ""} ({im.width}×{im.height})</option>)}
+                  </select>
+                </label>
+                <label className="block text-xs font-semibold">Category
+                  <select className={inp} value={g.category} onChange={(e) => upd(i, { category: e.target.value })}>
+                    {cats.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                  </select>
+                </label>
+              </div>
+            </div>
+            <label className="block text-xs font-semibold">Title ({lang === "en" ? "English" : "Bahasa Malaysia"})
+              <input className={inp} maxLength={120} value={g.title?.[lang] || ""} onChange={(e) => upd(i, { title: { ...(g.title || { en: "", ms: "" }), [lang]: e.target.value } })} />
+            </label>
+            <label className="block text-xs font-semibold">Caption ({lang === "en" ? "English" : "Bahasa Malaysia"})
+              <textarea className={inp} rows={2} maxLength={300} value={g.caption?.[lang] || ""} onChange={(e) => upd(i, { caption: { ...(g.caption || { en: "", ms: "" }), [lang]: e.target.value } })} />
+            </label>
+          </div>
+        );
+      })}
+      <button
+        type="button"
+        className={ghost}
+        onClick={() =>
+          change({
+            ...doc,
+            gallery: [
+              ...list,
+              {
+                id: crypto.randomUUID(),
+                mediaId: mediaList[0]?.id || "",
+                category: "moving",
+                title: { en: "", ms: "" },
+                caption: { en: "", ms: "" },
+              },
+            ],
+          })
+        }
+      >
+        + Add gallery photo
+      </button>
     </div>
   );
 }

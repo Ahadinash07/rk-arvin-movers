@@ -14,7 +14,15 @@ export const PATCH = route<P>(CMS, async ({ user }, req, { id }) => {
 export const DELETE = route<P>(CMS, async ({ user }, _req, { id }) => {
   const m = await media.get(id); if (!m) return Response.json({ error: "not found" }, { status: 404 });
   const s = await getStore();
-  const inUse = [s.draft, s.published].some((d) => [d.settings.images.heroDesktop, d.settings.images.heroMobile, ...d.settings.images.vehicles].includes(id));
+  const inUse = [s.draft, s.published].some((d) => [
+    d.settings.images.heroDesktop,
+    d.settings.images.heroMobile,
+    d.settings.images.about,
+    d.settings.images.areas,
+    d.settings.images.cta,
+    ...d.settings.images.vehicles,
+    ...(d.gallery || []).map((g) => g.mediaId),
+  ].includes(id));
   if (inUse) return Response.json({ error: "image is in use" }, { status: 409 });
   await media.remove(id); await fs.rm(path.join(UPLOAD_DIR, m.file), { force: true }); await logAudit(user.email, "media.delete");
   return Response.json({ ok: true });
